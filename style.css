@@ -1,16 +1,95 @@
 /*
- * ธีมฟอนต์ไทยของ leb2-deck
- * system-first stack — ไม่พึ่ง CDN/Google Fonts เพื่อให้ทำงาน offline ได้ 100%
+ * SIT house theme (leb2-deck-sit) — bind ค่าจาก
+ * ~/Dropbox/Myai/skill/dia-design/references/presets/sit-house.md แบบ verbatim
+ * navy #336699 เท่านั้น ห้าม cobalt/tune สีเอง — ผ่าน WCAG gate มาแล้ว
+ *
+ * ฟอนต์ Prompt self-host จาก public/fonts/ (ห้ามพึ่ง Google Fonts CDN —
+ * deck deploy ขึ้น GitHub Pages ให้อาจารย์ท่านอื่นเปิด เครื่องคนอื่นไม่มี Prompt
+ * ติดตั้ง ถ้าไม่ bundle จะ fallback เงียบๆ แล้วธีมเพี้ยนโดยไม่มี error)
  */
 
+@font-face {
+  font-family: "Prompt";
+  src: url("/fonts/Prompt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Prompt";
+  src: url("/fonts/Prompt-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Prompt";
+  src: url("/fonts/Prompt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Prompt";
+  src: url("/fonts/Prompt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --slidev-code-font-family: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f6f6f8; /* canvas */
+  --surface: #ffffff; /* card */
+  --fg: #333333; /* 12.63:1 บน card · 11.71:1 บน canvas */
+  --muted: #606060; /* 6.29:1 / 5.83:1 — ห้ามใช้ #999 (2.85:1 fail) */
+  --border: #dee2e6; /* hairline — decorative เท่านั้น (1.30:1) */
+  --accent: #336699; /* SIT brand blue · 6.00:1 บน card · 5.56:1 บน canvas */
+  --accent-2: #2c5580; /* hover/pressed · 7.73:1 */
+  --tint: #ebf0f5; /* chip/callout wash */
+  --nav: #1f3a52; /* navbar navy · white 11.76:1 */
+
+  --font-display: "Prompt", system-ui, sans-serif;
+  --font-body: "Prompt", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+  --font-thai: "Sukhumvit Set", "Sarabun", "Thonburi", sans-serif; /* fallback — Prompt มีไทยครบอยู่แล้ว */
+
+  /* map เข้า Slidev theme vars ที่จริงมีอยู่ (--slidev-theme-primary ขับ
+     text-primary/bg-primary/border-primary + link hover + blockquote border) */
+  --slidev-theme-primary: var(--accent);
+  --slidev-code-background: var(--surface);
+  --slidev-code-foreground: var(--fg);
+  --slidev-code-font-family: var(--font-mono);
+}
+
+/* dark — navy-slate ห้าม pure black · Slidev ใส่ class .dark บน <html> เอง
+   (<html> คือ :root อยู่แล้ว) ตรงกับ convention :root.dark ของ preset พอดี */
+:root.dark {
+  --bg: #161c22;
+  --surface: #1f272f;
+  --fg: #e8edf2;
+  --muted: #a9b6c4;
+  --border: #33445a;
+  --accent: #85a3c2;
+  --accent-2: #a3bad1;
+  --tint: #20313f;
+  --nav: #1f272f;
+}
+
+/* canvas + card surface — selector เดียวกับที่ theme-default ประกาศ bg-main
+   (html,body,#app,#page-root) ให้ specificity เท่ากัน ชนะด้วย source order
+   เพราะ style.css ของผู้ใช้โหลดทีหลัง uno.css เสมอ */
+html,
+body,
+#app,
+#page-root {
+  background: var(--bg);
 }
 
 html,
 body,
 .slidev-layout {
-  font-family: "Sukhumvit Set", "IBM Plex Sans Thai", "Sarabun", "Thonburi", sans-serif;
+  font-family: var(--font-body), var(--font-thai);
+  color: var(--fg);
 
   /* ไทยต้องการ line-height สูงกว่า latin (สระบน/ล่าง + วรรณยุกต์ต้องมีที่พอ) */
   line-height: 1.7;
@@ -19,8 +98,11 @@ body,
 .slidev-layout h1,
 .slidev-layout h2,
 .slidev-layout h3 {
-  font-family: "Sukhumvit Set", "IBM Plex Sans Thai", "Sarabun", "Thonburi", sans-serif;
+  font-family: var(--font-display), var(--font-thai);
+  font-weight: 600;
   line-height: 1.6;
+  /* ห้าม negative letter-spacing บนหัวข้อไทย — ไม่แตะ letter-spacing เลย
+     (ระยะ -ml-[0.05em] ของ theme-default เป็น margin ชดเชย metric ไม่ใช่ letter-spacing) */
 }
 
 .slidev-layout p,
@@ -31,14 +113,42 @@ body,
 
 .slidev-layout code,
 .slidev-layout pre {
-  font-family: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
+}
+
+.slidev-layout .opacity-60,
+.slidev-layout .opacity-70,
+.slidev-layout .opacity-50 {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.slidev-layout a {
+  transition: color 200ms ease-out, border-color 200ms ease-out;
 }
 
 /* ลดขนาด h1 จาก default (text-4xl) กันหัวข้อยาวขึ้น 2 บรรทัดบ่อยเกินไป
    ยังคง 1.875rem ไว้ให้อ่านง่ายจากท้ายห้อง — ไม่กระทบ cover/section/fact/statement
-   เพราะ layout เหล่านั้นมี selector เจาะจงกว่า (.slidev-layout.cover h1 ฯลฯ) ชนะ rule นี้อยู่แล้ว */
+   เพราะ layout เหล่านั้นมี selector เจาะจงกว่า (.slidev-layout.section h1 ฯลฯ) ชนะ rule นี้อยู่แล้ว */
 .slidev-layout h1 {
   font-size: 1.875rem;
+}
+
+/* สไลด์คั่นตอน (Part 1/2/3) — --nav เต็มพื้นที่ ตามที่ preset ระบุว่าใช้ได้กับ
+   ส่วนหัว/ปกสไลด์ ไม่แตะเนื้อหา markdown ข้างใน ใช้แค่พื้นหลัง+สีตัวอักษร */
+.slidev-layout.section {
+  background: var(--nav);
+  color: #ffffff;
+}
+.slidev-layout.section h1,
+.slidev-layout.section h2 {
+  color: #ffffff;
+}
+.slidev-layout.section .opacity-60,
+.slidev-layout.section .opacity-70,
+.slidev-layout.section .opacity-50 {
+  color: #ffffff;
+  opacity: 0.75;
 }
 
 /* รูป screenshot ในสไลด์ two-cols — เต็มความสูงคอลัมน์จริง (ไม่ใช้ vh เพราะสไลด์
@@ -52,8 +162,11 @@ body,
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+  transition: box-shadow 200ms ease-out;
 }
 /* .col-right (grid item, มีความสูงจริงจาก grid stretch) ห่อรูปด้วย <p> ที่ไม่มี
    ความสูงจริง (auto) เหมือนกับ .full-img-box — ต้องแก้เหตุผลเดียวกัน ไม่งั้นรูปแนวตั้ง
@@ -104,6 +217,167 @@ body,
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+  transition: box-shadow 200ms ease-out;
+}
+
+/* โลโก้ปก (สไลด์ 1) — cover variant C (พี่เต้ยเลือกจาก 3 แบบเทียบ, ตรงกับ
+   covers/cover-C.png เป๊ะ) — title เป็นพระเอกเดี่ยว, navy minimal (ไม่มีบล็อกทึบ
+   เลย) chip pill 3 อันแทน tagline บรรทัดเทา + ตราเล็ก sit-mark-light.svg คู่
+   ข้อความจริง "School of Information Technology" (ไม่ใช้รูป lockup เต็ม
+   เลี่ยงปัญหา legibility ที่ขนาดเล็กไปเลย) — ชื่อ class ยังใช้ cvC- prefix
+   ตามที่ทดสอบไว้ตอนเทียบ 3 แบบ (ตั้งใจคงไว้ ไม่เปลี่ยนชื่อ กันความเสี่ยง
+   ที่การ rename จะทำให้ผลต่างจากภาพที่พี่เห็นแล้วเลือก) */
+.cvC-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 80px;
+}
+.cvC-wrap h1 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--fg);
+}
+.cvC-subtitle {
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin: 0;
+}
+.cvC-chips {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cvC-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.cvC-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.cvC-mark {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+.cvC-brand-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--nav);
+  letter-spacing: 0.01em;
+}
+
+/* footer (global-bottom.vue) — โลโก้ SIT + เลขหน้า ของประกอบ ห้ามแย่งสายตากับ
+   เนื้อหา สีเล็ก/เบาตาม --muted เส้นคั่นบาง --border ด้านบน */
+.sit-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 56px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.sit-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sit-footer-logo {
+  /* ตรา SIT (คลื่นก้นหอย) มีเส้นละเอียดเยอะ — ต่ำกว่า ~28px เส้นมั่วรวมกันเป็น
+     ก้อนเลอะ เทียบจริงหลาย breakpoint แล้ว 32px คือจุดที่ลายคลื่นยังแยกเส้นได้
+     ชัด (ทดสอบ resize x20/x24/x28/x32/x40 ผ่าน ImageMagick แล้ว) */
+  height: 32px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.sit-footer-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sit-footer-page {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* สไลด์คั่นตอน (layout: section) พื้น navy อยู่แล้ว — footer navy-on-navy มองไม่
+   เห็น ต้องสลับเป็นโลโก้เต็มสีขาว + ตัวอักษรจาง (ไม่ใช่ --muted ที่จมพื้น) */
+.sit-footer-section {
+  border-top-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* กันไม่ให้ footer ทับเนื้อหา (โดยเฉพาะสไลด์ .full-img-wrap ที่ flex:1 1 auto
+   กินพื้นที่ที่เหลือทั้งหมด) — เว้นที่ด้านล่างให้ทุกสไลด์ ยกเว้นปก (หน้า 1 ไม่มี
+   footer เลย ตาม global-bottom.vue) ใช้ data-slidev-no ที่ SlideWrapper ประกาศไว้ */
+.slidev-layout {
+  padding-bottom: 64px;
+}
+[data-slidev-no="1"] .slidev-layout {
+  padding-bottom: 40px; /* กลับไปเท่า py-10 เดิมของ theme-default */
+}
+
+/* print: light เท่านั้น · ตัดเงาทิ้ง เก็บ hairline ไว้ · --nav พิมพ์ออกมาเป็น
+   บล็อกทึบ ให้ตัดพื้นเหลือ text --fg (ตาม posture rule ของ preset) */
+@media print {
+  .two-col-img,
+  .full-img {
+    box-shadow: none;
+  }
+  .slidev-layout.section {
+    background: none;
+    color: var(--fg);
+  }
+  .slidev-layout.section h1,
+  .slidev-layout.section h2,
+  .slidev-layout.section .opacity-60,
+  .slidev-layout.section .opacity-70,
+  .slidev-layout.section .opacity-50 {
+    color: var(--fg);
+    opacity: 1;
+  }
+  .sit-footer-section {
+    border-top-color: var(--border);
+    color: var(--muted);
+  }
+  .sit-footer-section .sit-footer-logo {
+    /* sit-mark-dark.svg (หมึกขาว) จมกับพื้นขาวตอนพิมพ์ (section พิมพ์ออกมา
+       เป็นพื้นขาวแล้วตาม rule ด้านบน) — ซ่อนไว้ เหลือแค่ข้อความ+เลขหน้าที่ยังอ่านได้ */
+    visibility: hidden;
+  }
 }

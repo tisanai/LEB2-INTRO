@@ -36,7 +36,31 @@ pnpm build
 | `slides.md` | เนื้อหาสไลด์ทั้งหมด (Slidev markdown) |
 | `images/` | screenshot ประกอบสไลด์ |
 | `research/` | โน้ตอ้างอิงเนื้อหา LEB2 ที่ค้นจริงจาก support.leb2.org |
-| `style.css` | ธีมฟอนต์ไทย (system font, offline-safe) |
+| `style.css` | ธีม SIT house — ชุดสี ฟอนต์ไทย และกฎ print |
+| `global-bottom.vue` | แถบล่างทุกสไลด์ — ตราคณะ ชื่อเด็ค เลขหน้า |
+| `public/fonts/` | ฟอนต์ Prompt (woff2) ฝังมากับเด็ค ไม่เรียก CDN |
+| `public/sit-mark-*.svg` | ตราคณะ 2 เวอร์ชัน สำหรับพื้นสว่างและพื้น navy |
+
+## ธีม
+
+ใช้ชุดสีและฟอนต์ของ **School of Information Technology, KMUTT**
+
+| token | ค่า | ใช้ที่ |
+|---|---|---|
+| accent | `#336699` | สีแบรนด์ |
+| nav | `#1F3A52` | สไลด์คั่นตอน |
+| bg / surface | `#F6F6F8` / `#FFFFFF` | พื้นสไลด์ / การ์ด |
+| fg / muted | `#333333` / `#606060` | ตัวอักษรหลัก / รอง |
+
+ทุกคู่สีผ่านเกณฑ์ contrast ของ WCAG AA แล้ว
+
+**ฟอนต์ Prompt ฝังมากับเด็คเป็น woff2** (4 น้ำหนัก ~196 KB) เครื่องที่ไม่ได้ติดตั้ง Prompt จึงเห็นหน้าตาตรงกัน และเด็คไม่เรียก Google Fonts CDN เลย — ตรวจได้ด้วย:
+
+```bash
+grep -ohE "https://[a-z0-9.-]+" dist/index.html   # ต้องไม่มีผลลัพธ์
+```
+
+โลโก้คณะ**ไม่ผ่านการแปลงสีใด ๆ** — ตราที่ใช้เป็น SVG ที่เปลี่ยนสีผ่าน fill attribute ไม่ใช่การย้อมพิกเซล
 
 ## หมายเหตุสำคัญเรื่องข้อมูลส่วนบุคคล
 

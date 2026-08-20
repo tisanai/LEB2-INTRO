@@ -9,17 +9,28 @@ transition: slide-left
 mdc: true
 favicon: /favicon.svg
 fonts:
-  sans: "Sukhumvit Set, IBM Plex Sans Thai, Sarabun, Thonburi"
+  sans: "Prompt, Sukhumvit Set, Sarabun, Thonburi"
   mono: "Fira Code"
   provider: none
 ---
 
+<div class="cvC-wrap">
+
 # การใช้งาน LEB2
 
-คู่มือการใช้งานระบบ LEB2 สำหรับผู้สอน
+<p class="cvC-subtitle">คู่มือการใช้งานระบบ LEB2 สำหรับผู้สอน</p>
 
-<div class="pt-8 text-sm opacity-60">
-Attendance · Assessment Activity · วิธีการประเมิน
+<div class="cvC-chips">
+<span class="cvC-chip">Attendance</span>
+<span class="cvC-chip">Assessment Activity</span>
+<span class="cvC-chip">วิธีการประเมิน</span>
+</div>
+
+<div class="cvC-brand">
+<img src="/sit-mark-light.svg" alt="SIT KMUTT" class="cvC-mark" />
+<span class="cvC-brand-text">School of Information Technology</span>
+</div>
+
 </div>
 
 ---
