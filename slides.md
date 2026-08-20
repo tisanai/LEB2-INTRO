@@ -587,52 +587,31 @@ layout: center
 class: text-center
 ---
 
-# แหล่งอ้างอิง
+# แหล่งอ้างอิงเพิ่มเติม
 
-เนื้อหาทั้งหมดในสไลด์นี้อ้างอิงจาก support.leb2.org โดยตรง — ทุกลิงก์ขึ้นต้นด้วย <code class="text-xs">support.leb2.org/hc/th/articles/&lt;เลข&gt;</code>
+<div class="flex items-center justify-center gap-16 pt-8">
 
-<div class="grid grid-cols-3 gap-6 text-left mx-auto max-w-4xl pt-4 opacity-80">
+<div class="bg-white p-4 rounded-xl shadow-lg shrink-0">
 
-<div>
-
-**Attendance**
-<div class="font-mono text-xs leading-relaxed pt-1">
-900000935383<br>
-900000934343<br>
-900000921706<br>
-4407061453337
-</div>
+![QR code ไปยัง support.leb2.org/hc/th](./images/qr-support-leb2.svg){style="width:13rem;height:13rem;display:block;"}
 
 </div>
 
-<div>
+<div class="text-left">
 
-**Assessment Activity**
-<div class="font-mono text-xs leading-relaxed pt-1">
-900000917463<br>
-900000954283<br>
-900000939266<br>
-900000942906<br>
-900000936723<br>
-900000930763<br>
-900000942706<br>
-900000938183
-</div>
+<div class="font-mono text-lg opacity-80">support.leb2.org/hc/th</div>
+<div class="text-sm opacity-60 pt-1">ศูนย์ช่วยเหลือทางการของ LEB2</div>
 
-</div>
-
-<div>
-
-**วิธีการประเมิน**
-<div class="font-mono text-xs leading-relaxed pt-1">
-16741899006617<br>
-37766210936089<br>
-16314623994009<br>
-4407578817689<br>
-900000981083<br>
-900001152986
+<div class="text-lg pt-8 space-y-3">
+<div class="flex justify-between gap-10"><span>Attendance</span><span class="opacity-60 font-mono">4 บทความ</span></div>
+<div class="flex justify-between gap-10"><span>Assessment Activity</span><span class="opacity-60 font-mono">8 บทความ</span></div>
+<div class="flex justify-between gap-10"><span>วิธีการประเมิน</span><span class="opacity-60 font-mono">6 บทความ</span></div>
 </div>
 
 </div>
 
 </div>
+
+<!--
+ให้ผู้ฟังสแกน QR เก็บไว้อ่านบทความอ้างอิงทั้ง 18 บทความต่อทีหลัง (รายชื่อเต็มพร้อมลิงก์อยู่ใน README ของ repo)
+-->
