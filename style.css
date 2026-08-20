@@ -1,0 +1,109 @@
+/*
+ * ธีมฟอนต์ไทยของ leb2-deck
+ * system-first stack — ไม่พึ่ง CDN/Google Fonts เพื่อให้ทำงาน offline ได้ 100%
+ */
+
+:root {
+  --slidev-code-font-family: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body,
+.slidev-layout {
+  font-family: "Sukhumvit Set", "IBM Plex Sans Thai", "Sarabun", "Thonburi", sans-serif;
+
+  /* ไทยต้องการ line-height สูงกว่า latin (สระบน/ล่าง + วรรณยุกต์ต้องมีที่พอ) */
+  line-height: 1.7;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: "Sukhumvit Set", "IBM Plex Sans Thai", "Sarabun", "Thonburi", sans-serif;
+  line-height: 1.6;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  /* ป้องกันสระบน/ล่างถูกตัดหาง เวลา line ชิดกันเกินไป */
+  line-height: 1.75;
+}
+
+.slidev-layout code,
+.slidev-layout pre {
+  font-family: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ลดขนาด h1 จาก default (text-4xl) กันหัวข้อยาวขึ้น 2 บรรทัดบ่อยเกินไป
+   ยังคง 1.875rem ไว้ให้อ่านง่ายจากท้ายห้อง — ไม่กระทบ cover/section/fact/statement
+   เพราะ layout เหล่านั้นมี selector เจาะจงกว่า (.slidev-layout.cover h1 ฯลฯ) ชนะ rule นี้อยู่แล้ว */
+.slidev-layout h1 {
+  font-size: 1.875rem;
+}
+
+/* รูป screenshot ในสไลด์ two-cols — เต็มความสูงคอลัมน์จริง (ไม่ใช้ vh เพราะสไลด์
+   ถูกย่อ/ขยายให้พอดีจออีกที ความสูง viewport จริงกับความสูงสไลด์ไม่เท่ากัน
+   .col-right เป็น grid item จึงมีความสูงจริง (definite height) ให้ % อ้างอิงได้ */
+.two-col-img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+/* .col-right (grid item, มีความสูงจริงจาก grid stretch) ห่อรูปด้วย <p> ที่ไม่มี
+   ความสูงจริง (auto) เหมือนกับ .full-img-box — ต้องแก้เหตุผลเดียวกัน ไม่งั้นรูปแนวตั้ง
+   (portrait) อย่างสไลด์ "หน้าประเมินงาน" จะล้นขอบสไลด์ */
+.col-right {
+  height: 100%;
+}
+.col-right > p {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* รูป screenshot ที่ต้องเต็มความกว้างสไลด์ (โมดัล/เมนูที่เป็นหัวใจของสไลด์)
+   คู่กับ .full-img-wrap/.full-img-box ด้านล่าง — ใช้ flexbox แบ่งพื้นที่จริงของสไลด์
+   (ข้อความด้านบน = ความสูงเท่าที่ต้องใช้ / รูป = ที่เหลือทั้งหมด) แทนการเดา vh ทีละสไลด์ */
+.full-img-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.full-img-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+/* markdown ห่อรูปเดี่ยวๆ ด้วย <p> เสมอ — <p> ไม่มีความสูงจริง (auto) ทำให้
+   max-height:100% ของ .full-img แก้ % ไม่ได้ (spec: parent ต้องมี definite height)
+   ต้องบังคับให้ <p> นี้สืบทอดความสูงจริงจาก .full-img-box มาก่อน */
+.full-img-box p {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.full-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
