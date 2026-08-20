@@ -26,14 +26,10 @@ Attendance · Assessment Activity · วิธีการประเมิน
 
 # Agenda
 
-<v-clicks>
-
 - **Part 1 — Attendance** การเช็คชื่อเข้าเรียน
 - **Part 2 — Assessment Activity** งานที่มอบหมายและการส่งงาน
 - **Part 3 — วิธีการประเมิน** เกณฑ์และขั้นตอนการให้คะแนน
 - สรุป + จุดที่คนมักพลาด
-
-</v-clicks>
 
 <!--
 เกริ่นว่า deck นี้เนื้อหาทุกอย่างดึงจาก support.leb2.org จริง มี URL อ้างอิงท้ายสไลด์สุดท้าย
@@ -53,12 +49,8 @@ layout: section
 
 ฟีเจอร์ **Attendance** ออกแบบมาให้เช็กชื่อนักศึกษาจำนวนมากได้เร็วขึ้น เช็กชื่อได้ 2 วิธี:
 
-<v-clicks>
-
 1. เช็กชื่อ**ทีละคน**ด้วยตนเอง
 2. สร้าง**รหัสตัวอักษร / QR Code** ให้นักศึกษาเช็กชื่อเอง
-
-</v-clicks>
 
 <div class="pt-6 text-sm opacity-70">
 ใครทำได้: เจ้าของห้องเรียน และอาจารย์ผู้สอน
@@ -203,13 +195,9 @@ layoutClass: grid-cols-[2fr_3fr] gap-4
 
 นักศึกษาแจ้งลาเองได้ผ่านปุ่ม **Apply leave** ในฟีเจอร์ Attendance
 
-<v-clicks>
-
 - กรอกวันเริ่ม-สิ้นสุด เวลา รายละเอียด และแนบไฟล์ได้
 - ข้อความจะไปโผล่ในช่อง **Note** ของอาจารย์อัตโนมัติ แม้อาจารย์ยังไม่ได้สร้างคาบเรียนไว้ล่วงหน้าก็ตาม
 - ⚠️ **ใช้ได้เฉพาะ Desktop version เท่านั้น** — มือถือยังทำไม่ได้
-
-</v-clicks>
 
 ---
 layout: two-cols
@@ -359,12 +347,8 @@ Learning Outcome ที่ดีต้องบอกได้ว่าผู้
 
 LEB2 รองรับ 2 แบบหลัก:
 
-<v-clicks>
-
 - **Holistic rubrics** — สร้างในฟีเจอร์ **Plan** ผูกกับ Learning Outcome โดยตรง ระบบ default ที่ระดับ (Level) 3 เป็นระดับที่คาดหวังขั้นต่ำ
 - **Analytic rubrics** — เรียกว่า "เกณฑ์การประเมิน" ในหน้า **Assessment Activity** อาจารย์และนักศึกษาเห็นเกณฑ์เดียวกัน ยิ่งคำอธิบายชัดเท่าไหร่ นักศึกษายิ่งรู้จุดที่ต้องพัฒนาโดยไม่ต้องรอถามอาจารย์
-
-</v-clicks>
 
 ---
 layout: two-cols
@@ -416,14 +400,10 @@ layoutClass: grid-cols-[2fr_3fr] gap-4
 
 ให้คะแนนผิด แก้ไขได้:
 
-<v-clicks>
-
 1. เข้าหน้าประเมินงานของนักศึกษาคนนั้น
 2. คลิกปุ่มสีเขียว → ระบบเปิดส่วนเกณฑ์การประเมิน
 3. คลิก **"ล้างข้อมูล"** ท้ายเกณฑ์ที่ต้องการยกเลิก → ยืนยัน **"ใช่"**
 4. ผลการประเมินจะกลับไปเป็น "รอการประเมิน" ให้ตรวจใหม่ได้
-
-</v-clicks>
 
 <div class="text-sm opacity-70 pt-4 border-t pt-2">
 ⚠️ ห้องเรียน OBEM / OBEM Buffer Class ผลประเมินจะถูกส่งเข้าระบบ Avatar ทันที ถ้าล้างข้อมูลหลังส่งเข้า Avatar ไปแล้ว <b>ข้อมูลใน Avatar จะไม่อัปเดตตาม</b> ต้องแก้ในระบบ Avatar เองหรือติดต่อทีมงาน
@@ -435,13 +415,9 @@ layoutClass: grid-cols-[2fr_3fr] gap-4
 
 ที่หน้ากิจกรรม (Assessment Activity):
 
-<v-clicks>
-
 - กด **"Announce score"** เมื่อประเมินเสร็จแล้ว ต้องการให้นักศึกษาเห็นคะแนน
 - กด **"Hide score"** เพื่อซ่อนคะแนนจากนักศึกษาแม้ตรวจแล้ว
 - สำหรับ **Quiz**: ไปที่ Settings → Advance Settings → เปิดการประกาศคะแนน → เลือกจังหวะ: หลังตรวจเสร็จทั้งหมด หรือหลังตรวจเสร็จ + พ้นวันสิ้นสุดแบบทดสอบ
-
-</v-clicks>
 
 ---
 layout: two-cols
@@ -526,12 +502,8 @@ layoutClass: grid-cols-[2fr_3fr] gap-4
 
 # Export คะแนนรวมทั้งระบบ
 
-<v-clicks>
-
 - **Export คะแนนกิจกรรมเดียว** — ทำได้ทั้งจากหน้า Assessment Activity และหน้า Score Book
 - **Export คะแนนทั้งหมดในระบบทีเดียว (แนะนำ)** — ไปที่ **Score Book** → กด **Export** → ได้ไฟล์ Excel รวมทุกกิจกรรม ครบทั้งสถานะการส่งงานและคะแนนแต่ละกิจกรรม
-
-</v-clicks>
 
 <div class="text-sm opacity-70 pt-6 border-t pt-2">
 ⚠️ อยาก export คะแนนรวมทุกกิจกรรมทีเดียว ต้องไปที่ <b>Score Book</b> ไม่ใช่หน้า Assessment Activity รายตัว (export จากรายกิจกรรมจะได้แค่กิจกรรมเดียว)
@@ -561,7 +533,7 @@ class: text-center
 
 # สรุปเนื้อหาวันนี้
 
-<v-clicks>
+<div class="mt-4">
 
 **Attendance** — สร้างคาบเรียน → เช็กชื่อทีละคนหรือด้วยรหัส/QR → ดึงรายงาน
 
@@ -569,7 +541,7 @@ class: text-center
 
 **การประเมิน** — ให้คะแนนตาม rubric → ประกาศคะแนน → ดูภาพรวมที่ Score Book
 
-</v-clicks>
+</div>
 
 ---
 
@@ -617,32 +589,50 @@ class: text-center
 
 # แหล่งอ้างอิง
 
-เนื้อหาทั้งหมดในสไลด์นี้อ้างอิงจาก support.leb2.org โดยตรง
+เนื้อหาทั้งหมดในสไลด์นี้อ้างอิงจาก support.leb2.org โดยตรง — ทุกลิงก์ขึ้นต้นด้วย <code class="text-xs">support.leb2.org/hc/th/articles/&lt;เลข&gt;</code>
 
-<div class="text-sm text-left mx-auto max-w-2xl pt-4 opacity-80">
+<div class="grid grid-cols-3 gap-6 text-left mx-auto max-w-4xl pt-4 opacity-80">
+
+<div>
 
 **Attendance**
-- support.leb2.org/hc/th/articles/900000935383
-- support.leb2.org/hc/th/articles/900000934343
-- support.leb2.org/hc/th/articles/900000921706
-- support.leb2.org/hc/th/articles/4407061453337
+<div class="font-mono text-xs leading-relaxed pt-1">
+900000935383<br>
+900000934343<br>
+900000921706<br>
+4407061453337
+</div>
+
+</div>
+
+<div>
 
 **Assessment Activity**
-- support.leb2.org/hc/th/articles/900000917463
-- support.leb2.org/hc/th/articles/900000954283
-- support.leb2.org/hc/th/articles/900000939266
-- support.leb2.org/hc/th/articles/900000942906
-- support.leb2.org/hc/th/articles/900000936723
-- support.leb2.org/hc/th/articles/900000930763
-- support.leb2.org/hc/th/articles/900000942706
-- support.leb2.org/hc/th/articles/900000938183
+<div class="font-mono text-xs leading-relaxed pt-1">
+900000917463<br>
+900000954283<br>
+900000939266<br>
+900000942906<br>
+900000936723<br>
+900000930763<br>
+900000942706<br>
+900000938183
+</div>
+
+</div>
+
+<div>
 
 **วิธีการประเมิน**
-- support.leb2.org/hc/th/articles/16741899006617
-- support.leb2.org/hc/th/articles/37766210936089
-- support.leb2.org/hc/th/articles/16314623994009
-- support.leb2.org/hc/th/articles/4407578817689
-- support.leb2.org/hc/th/articles/900000981083
-- support.leb2.org/hc/th/articles/900001152986
+<div class="font-mono text-xs leading-relaxed pt-1">
+16741899006617<br>
+37766210936089<br>
+16314623994009<br>
+4407578817689<br>
+900000981083<br>
+900001152986
+</div>
+
+</div>
 
 </div>
